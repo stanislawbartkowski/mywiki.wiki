@@ -50,34 +50,6 @@ https://www.postgresql.org/docs/12/backup-dump.html#BACKUP-DUMP-RESTORE
 > SELECT name, current_setting(name)  FROM pg_settings  WHERE name = 'max_connections';<br>
 
 > select pg_terminate_backend(pid)  from pg_stat_activity where state = 'idle'  and query_start < current_timestamp - interval '5 minutes';<br>
-# OpenShift, a project is "terminating" but still alive
-
-In this example, the project "rook-ceph" got zombie status.<br>
-
-Go to Project->rook-ceph->Yaml<br>
-Go to "Message" section at the end and there is a reason for slowly dying, the project cannot dissapear because of dependencies.<br>
-```
-    message: >-
-        Some content in the namespace has finalizers remaining:
-        cephblockpool.ceph.rook.io in 1 resource instances,
-        cephfilesystem.ceph.rook.io in 1 resource instances
-```
-Next step is to find the dependent objects, they are not listed in the *rook-ceph* project scope.<br>
-Goto Explore->Find->*Ceph* (partial name) -> a number of resources are reported.<br>
-CephBlockPool -> Instances -> *replicapool* -> YAML<br>
-```
-  namespace: rook-ceph
-  finalizers:
-    - cephblockpool.ceph.rook.io
-spec:
-```
-It looks, that *replicapool* cannot be terminated because *finalizer* hook is blocked for some unspecified reason. So the only solution is simply to remove *cephblockpool.ceph.rook.io* and release *replicapool* off the hook.
-```
-namespace: rook-ceph
-  finalizers: []
-spec:
-```
-The same rescue mission for *CephFilesystem*.
 # GitHub Maven
 https://docs.github.com/en/packages/guides/configuring-apache-maven-for-use-with-github-packages<br>
 
@@ -277,99 +249,6 @@ Columns<br>
 | Z Linux (mainframe) | 54%<br>20%<br>15% | 2097148.00 (2GB)<br>1376253.00(1.3 GB)<br>1816576.00(1.8G) | 31.56ms<br>34.44ms<br>32.67ms<br>
 | Z Linux (mainframe), disk attached | 36%<br>8%<br>35%  | 1998850.00(1.9B)<br>98301.50(98MB)<br>1938884.00(1.9GB)  | 4.94ms<br>12.39ms<br>14.31ms  
 
-# HAProxy to give access to WebHDFS listening on a private network
-
-Hadoop cluster (Cloudera) is installed on private network (10.x.x.x). NameNode (and WebHDFS) is listening on this private network and the client application cannot access it. One method to sort this problem is Knox Gateway and it is a recommended method because it gives more control over who and how the client can access Hadoop services.<br>
-
- *Important: Access to all data hosts in the cluster is required, because WebHDFS redirects clients to the DataNode port (default port 9864)*
-
-The quick method is to use HAProxy Load Balancer on the edge node.<br>
-
-Install HAProxy
-> yum install haproxy<br>
-> yum enable haproxy<br>
-> yum start haproxy<br>
-
-Collect necessary informations<br>
-* NameNode private IP address: 10.11.17.12
-* WebHDFS port number: 9870
-* Public address of edge HAProxy node: 9.30.181.152
-
-Verify that WebHDFS is responding from the edge node.<br>
-
-> nc -zv 10.11.17.12 9870<br>
-> curl -i -k --negotiate -u : -X GET http://10.11.17.12:9870/webhdfs/v1/tmp/?op=LISTSTATUS
-```
-...
-{"FileStatuses":{"FileStatus":[
-{"accessTime":0,"blockSize":0,"childrenNum":0,"fileId":16387,"group":"supergroup","length":0,"modificationTime":1623492327183,"owner":"hdfs","pathSuffix":".cloudera_health_monitoring_canary_files","permission":"0","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
-{"accessTime":0,"blockSize":0,"childrenNum":1,"fileId":16560,"group":"supergroup","length":0,"modificationTime":1622918018491,"owner":"yarn","pathSuffix":"hadoop-yarn","permission":"755","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
-{"accessTime":0,"aclBit":true,"blockSize":0,"childrenNum":3,"fileId":16451,"group":"supergroup","length":0,"modificationTime":1623341949547,"owner":"hive","pathSuffix":"hive","permission":"773","replication":0,"storagePolicy":0,"type":"DIRECTORY"},
-{"accessTime":0,"blockSize":0,"childrenNum":2,"fileId":16539,"group":"hadoop","length":0,"modificationTime":1623343994607,"owner":"mapred","pathSuffix":"logs","permission":"1777","replication":0,"storagePolicy":0,"type":"DIRECTORY"}
-]}}
-
-```
-
-Reconfigure HAProxy.
-> vi /etc/haproxy/haproxy.cfg <br>
-```
-..........
-#-----------------------------------------------
-# access to webhdfs on private network
-#-----------------------------------------------
-
-frontend webhdfs-tcp
-        bind 9.30.181.152:9870
-        default_backend webhdfs-tcp
-        mode tcp
-        option tcplog
-
-backend webhdfs-tcp
-        balance source
-        mode tcp
-        server inimical1.fyre.ibm.com 10.11.17.12:9870 check
-
-```
-> systemctl reload haproxy<br>
-
-Test again using a public address.<br>
-
-> nc -zv 9.30.181.152 9870<br>
-> curl -i -k --negotiate -u : -X GET http://9.30.181.152:9870/webhdfs/v1/tmp/?op=LISTSTATUS<br>
-
-# Minio client
-
-https://github.com/minio/mc<br>
-https://docs.min.io/docs/minio-client-complete-guide.html
-
-Install the minion client on RedHat/CentOS<br>
-
-> wget https://dl.min.io/client/mc/release/linux-amd64/mc<br>
-> chmod +x mc<br>
-> mc --help<br>
-
-Prepare access information.
-| Information | Sample value
-| ---- | ----- |
-| S3 like endpoint | sbstoraga.obj.fyre.ibm.com
-| Access Key | KEY24mABCwio
-| Secret | 67wAGqFfQS5axyi
-
-Create alias
-> mc alias set mymc http://sbstoraga.obj.fyre.ibm.com KEY24mABCwio 67wAGqFfQS5axyi<br>
-
-List aliases
-> mc alias list<br>
-
-Create directory
-> mc mb mymc/hello<br>
-
-List directories
-> mc ls mymc
-```
-[2021-06-17 15:18:28 CEST]     0B hello/
-
-```
 ## ssh, KERBEROS, KRB5CCNAME
 
 ssh ignores *default_ccache_name* in */etc/krb5.conf* and sets KRB5CCNAME to *PERSISTENT KEYRING*. A workaround is to unset *KRB5CCNAME*.
@@ -383,19 +262,6 @@ unset KRB5CCNAME
 
 > ktpass /princ dsxhi@FYRE.NET /pass secret  /ptype KRB5_NT_PRINCIPAL /out dsxhi.keytab
 
-### Quarkus
-
-Create Quarkus project<br>
-
-> mvn  io.quarkus.platform:quarkus-maven-plugin:2.2.2.Final:create  -DprojectGroupId=com.redhat.training  -DprojectArtifactId=multiplier  -DplatformGroupId=com.redhat.quarkus  -DplatformVersion=2.2.2.Final  -DclassName="com.redhat.training.MultiplierResource" -Dpath="/multiplier" -Dextensions="rest-client"
-
-Add OpenShift extension<br>
-
->  mvn quarkus:add-extension -Dextension=openshift
-
-Deploy to OpenShift (ignore cert validation, skip tests)<br>
-
->  mvn package -Dquarkus.kubernetes.deploy=true -Dquarkus.s2i.base-jvm-image=registry.access.redhat.com/ubi8/openjdk-11 -Dquarkus.openshift.expose=true -Dquarkus.kubernetes-client.trust-certs=true -Dmaven.test.skip=true
 
 # KVM resize
 
