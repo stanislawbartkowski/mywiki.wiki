@@ -200,6 +200,11 @@ Access to SparkUI<br>
 <br>
 http://localhost:4040
 
+# Jupyter all spark
+
+> docker pull jupyter/all-spark-notebook<br>
+> docker run -d -p 8888:8888 --name jupyter -e JUPYTER_ENABLE_LAB=yes  jupyter/all-spark-notebook<br>
+
 
 # Jupyter github
 
