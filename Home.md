@@ -2,4 +2,4 @@ Welcome to the mywiki wiki!
 
 | Description | Link 
 | ---- | ---- |
-| Miscellaneous info | https://github.com/stanislawbartkowski/mywiki/wiki/silva-rerum
+| Miscellaneous infos | https://github.com/stanislawbartkowski/mywiki/wiki/silva-rerum
