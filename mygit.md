@@ -6,6 +6,7 @@
 | git status | Current status of local repository |
 | git commit -m "text" | Commits changes in cache/staging area 
 | git push | Pushes commit data into remote repository
+|  git log origin/main..HEAD | All not pushed local commits
 
 # Branches 
 | Git command | Description | Sample
