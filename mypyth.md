@@ -11,3 +11,22 @@ For instance<br>
 * mytests
   * test_1.py
   * test_2.py
+
+### VSC PYTHONPATH directory
+
+```JSON
+{
+    "python.testing.pytestArgs": [
+        "mytests1","mytests"
+    ],
+    "python.testing.unittestEnabled": false,
+    "python.testing.pytestEnabled": true,
+    "python.envFile": "${workspaceFolder}/.env"
+}  
+```
+
+.env<vr>
+
+```
+PYTHONPATH=/Users/stanislaw.bartkowski/work/testp
+```
