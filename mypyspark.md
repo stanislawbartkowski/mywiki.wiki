@@ -5,3 +5,4 @@
 | df.printSchema() | Formatted schema
 | df.show() | |
 | display(df) | |
+| df.select('custId').distinct().count() |
