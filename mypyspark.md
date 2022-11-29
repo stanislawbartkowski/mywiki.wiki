@@ -7,3 +7,4 @@
 | display(df) | |
 | df.select('custId').distinct().count() |
 | df.select('time_zone').groupBy('time_zone').agg(F.count('*').alias('num')).sort(F.col('num').desc()) | Cardinality, sort
+| panel_df.filter(F.col('custId') == 530).display() | Filter, search 
