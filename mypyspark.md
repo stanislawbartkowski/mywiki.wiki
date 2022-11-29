@@ -14,4 +14,4 @@
 | df.filter(F.col('region').isin(['EMEA','USA']) | Select isin
 | df.drop('first_watched') | Remove column
 | df_day.groupby('region','branch').agg(F.countDistinct('*').alias('no')) | gropuBy countDistinct
-| df_day.groupby('region').pivot('countries').agg(F.countDistinct('revenue').alias('sum_revenue'))
+| df_day.groupby('region').pivot('countries').agg(F.countDistinct('revenue').alias('sum_revenue')) | pivot
