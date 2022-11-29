@@ -13,3 +13,4 @@
 | df.withColumn('day', F.dayofmonth(F.to_timestamp(F.col('first_watched')))) | Extract day but firstly transform bigint to timestamp
 | df.filter(F.col('region').isin(['EMEA','USA']) | Select isin
 | df.drop('first_watched') | Remove column
+| df_day.groupby('region','branch').agg(F.countDistinct('*').alias('no')) | gropuBy countDistinct
