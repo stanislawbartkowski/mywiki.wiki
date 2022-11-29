@@ -10,3 +10,4 @@
 | panel_df.filter(F.col('custId') == 530).display() | Filter, search 
 | df.groupby('custid').agg(F.min('revenue').alias('w')).agg(F.avg('w')).show() | Average
 | df.withColumn('day', F.dayofmonth('first_watched')) | Extract day
+| df.withColumn('day', F.dayofmonth(F.to_timestamp(F.col('first_watched')))) | Extract day but firstly transform bigint to timestamp
