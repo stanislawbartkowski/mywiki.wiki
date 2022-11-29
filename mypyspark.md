@@ -11,3 +11,4 @@
 | df.groupby('custid').agg(F.min('revenue').alias('w')).agg(F.avg('w')).show() | Average
 | df.withColumn('day', F.dayofmonth('first_watched')) | Extract day
 | df.withColumn('day', F.dayofmonth(F.to_timestamp(F.col('first_watched')))) | Extract day but firstly transform bigint to timestamp
+| df.filter(F.col('region').isin(['EMEA','USA']) | Select isin
