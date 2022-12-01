@@ -16,3 +16,5 @@
 | df_day.groupby('region','branch').agg(F.countDistinct('*').alias('no')) | gropuBy countDistinct
 | df_day.groupby('region').pivot('countries').agg(F.countDistinct('revenue').alias('sum_revenue')) | pivot
 | df_sel.filter(F.col('cust_id').isin(c_ids) & F.col('start_time').isin(d_ts)).display() | filter **and** operator
+| df.select('customer_id','start_time').withColumn('start_time_edt',F.from_utc_timestamp(F.col('start_time'),'UTC-4')) | Convert UTC to EDT
+| df_sell.withColumn('start_time_edts',F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS")) | Convert timestamp to string
