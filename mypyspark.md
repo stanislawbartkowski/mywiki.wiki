@@ -1,3 +1,5 @@
+# Commands example
+
 | Command | Description 
 | -- | --- |
 | df = spark.read.parquet('s3://{s3 url}') | DF from S3 Parquet
@@ -18,3 +20,9 @@
 | df_sel.filter(F.col('cust_id').isin(c_ids) & F.col('start_time').isin(d_ts)).display() | filter **and** operator
 | {}.withColumn('start_time_edt',F.from_utc_timestamp(F.col('start_time'),'UTC-4')) | Convert UTC to EDT
 | {}.withColumn('start_time_edts',F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS")) | Convert timestamp to string
+
+# Functions
+| Function | Description 
+| -- | --- |
+| F.from_utc_timestamp(F.col('start_time'),'UTC-4') | UTC time to time zone. Here to UTC-4, EDT, timestamp to timestamp
+| F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS") | Format date. Input: timestamp. 
