@@ -26,3 +26,4 @@
 | -- | --- |
 | F.from_utc_timestamp(F.col('start_time'),'UTC-4') | UTC time to time zone. Here to UTC-4, EDT. timestamp => timestamp
 | F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS") | Format date. timestamp => string
+| F.to_utc_timestamp | From Unix/Epoch time to UTC
