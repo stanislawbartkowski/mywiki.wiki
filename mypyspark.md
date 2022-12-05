@@ -20,6 +20,7 @@
 | df_sel.filter(F.col('cust_id').isin(c_ids) & F.col('start_time').isin(d_ts)).display() | filter **and** operator
 | {}.withColumn('start_time_edt',F.from_utc_timestamp(F.col('start_time'),'UTC-4')) | Convert UTC to EDT
 | {}.withColumn('start_time_edts',F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS")) | Convert timestamp to string
+| [c.content_id for c in episodes_df.select('content_id').collect()] | DataFrom to array (only for small datasets! )
 
 # Functions
 | Function | Description 
