@@ -21,6 +21,7 @@
 | {}.withColumn('start_time_edt',F.from_utc_timestamp(F.col('start_time'),'UTC-4')) | Convert UTC to EDT
 | {}.withColumn('start_time_edts',F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS")) | Convert timestamp to string
 | [c.content_id for c in episodes_df.select('content_id').collect()] | DataFrom to array (only for small datasets! )
+| df.filter(F.col('revenue').isNull()) | isNull or isNotNull
 
 # Functions
 | Function | Description 
