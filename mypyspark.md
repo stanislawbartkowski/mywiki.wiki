@@ -1,7 +1,7 @@
 # Commands example
 
 | Command | Description 
-| -- | --- |
+| -- | --- | -- |
 | df = spark.read.parquet('s3://{s3 url}') | DF from S3 Parquet
 | df.schema |
 | df.printSchema() | Formatted schema
@@ -15,19 +15,20 @@
 | df.withColumn('day', F.dayofmonth(F.to_timestamp(F.col('first_watched')))) | Extract day but firstly transform bigint to timestamp
 | df.filter(F.col('region').isin(['EMEA','USA']) | Filter **isin** 
 | df.drop('first_watched') | Remove column
-| df_day.groupby('region','branch').agg(F.countDistinct('*').alias('no')) | gropuBy countDistinct
+| df_day.groupby('region','branch').agg(F.countDistinct('*').alias('no')) | groupBy countDistinct
 | df_day.groupby('region').pivot('countries').agg(F.countDistinct('revenue').alias('sum_revenue')) | pivot
 | df_sel.filter(F.col('cust_id').isin(c_ids) & F.col('start_time').isin(d_ts)).display() | filter **and** operator
 | {}.withColumn('start_time_edt',F.from_utc_timestamp(F.col('start_time'),'UTC-4')) | Convert UTC to EDT
 | {}.withColumn('start_time_edts',F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS")) | Convert timestamp to string
 | [c.content_id for c in episodes_df.select('content_id').collect()] | DataFrom to array (only for small datasets! )
 | df.filter(F.col('revenue').isNull()) | isNull or isNotNull
-| df.withColumn('ts_unix', F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss')) | Convert Unix/Epoch time to string: bigint->string
+| df.withColumn('ts_unix', F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss')) | Convert string in a given timestamp format to Epoch/Linux time string->bigint
 
 # Functions
-| Function | Description 
-| -- | --- |
-| F.from_utc_timestamp(F.col('start_time'),'UTC-4') | UTC time to time zone. Here to UTC-4, EDT. timestamp => timestamp
-| F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS") | Format date. timestamp => string
-| F.from_unixtime(F.col('start_of_a')) | From Unix/Epoch UTC time to string: bigint -> string
-| F.col('start_of_a').cast(TimestampType() | Convert Unix/Epoch time to timestamp: bigint -> timestamp
+| Function | Description | Tranformation
+| -- | --- | --- |
+| F.from_utc_timestamp(F.col('start_time'),'UTC-4') | UTC time to time zone. Here to UTC-4, EDT | timestamp => timestamp
+| F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS") | Format date. | timestamp => string
+| F.from_unixtime(F.col('start_of_a')) | From Unix/Epoch UTC time to string | bigint -> string
+| F.col('start_of_a').cast(TimestampType() | Convert Unix/Epoch time to timestamp | bigint -> timestamp
+| F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss') | Converts string to Epoch/Linux | string -> bigint
