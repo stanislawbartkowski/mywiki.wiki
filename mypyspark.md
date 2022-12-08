@@ -22,6 +22,7 @@
 | {}.withColumn('start_time_edts',F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS")) | Convert timestamp to string
 | [c.content_id for c in episodes_df.select('content_id').collect()] | DataFrom to array (only for small datasets! )
 | df.filter(F.col('revenue').isNull()) | isNull or isNotNull
+| df.withColumn('ts_unix', F.unix_timestamp((tv_ads.ts_utc), format='yyyy-MM-dd HH:mm:ss')) | Convert Unix/Epoch time to string: bigint->string
 
 # Functions
 | Function | Description 
