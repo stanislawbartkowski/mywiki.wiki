@@ -23,6 +23,7 @@
 | [c.content_id for c in episodes_df.select('content_id').collect()] | DataFrom to array (only for small datasets! )
 | df.filter(F.col('revenue').isNull()) | isNull or isNotNull
 | df.withColumn('ts_unix', F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss')) | Convert string in a given timestamp format to Epoch/Linux time string->bigint
+| demo_df.filter(F.col('key').isin(age)).select(F.col('person_id')).distinct().withColumn('byage',F.lit(1)) | Add constant/lit column
 
 # Functions
 | Function | Description | Tranformation
@@ -34,3 +35,4 @@
 | F.from_unixtime(F.col('start_of_a')) | From Unix/Epoch UTC time to string | bigint -> string
 | F.col('start_of_a').cast(TimestampType() | Convert Unix/Epoch time to timestamp | bigint -> timestamp
 | F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss') | Converts string to Epoch/Linux | string -> bigintwithColumn('est2', F.from_utc_timestamp('ts_utc','EST')
+| F.lit() | Constant/literal column
