@@ -7,6 +7,7 @@
 | git commit -m "text" | Commits changes in cache/staging area 
 | git push | Pushes commit data into remote repository
 |  git log origin/main..HEAD | All not pushed local commits
+|  git reset --hard origin/main | Reset local repo
 
 # Branches 
 | Git command | Description | Sample
