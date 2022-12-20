@@ -28,11 +28,11 @@
 # Functions
 | Function | Description | Tranformation
 | -- | --- | --- |
-| F.from_utc_timestamp(F.col('start_time'),'UTC-4') | UTC time to time zone. Here to UTC-4, EDT | timestamp -> timestamp
-| F.from_utc_timestamp('ts_utc','America/New_York')) | The same, but it is taking care of daylight saving changes
-| withColumn('est2', F.from_utc_timestamp('ts_utc','EST')) | The same but without daylight saving changes, it is shifts UTC
+| F.from_utc_timestamp(F.col('start_time'),'UTC-4') | UTC time to time zone. Here to UTC-4, EDT | bigint -> timestamp
+| F.from_utc_timestamp('ts_utc','America/New_York')) | The same, but it is taking care of daylight saving changes | bigint -> timestamp
+| withColumn('est2', F.from_utc_timestamp('ts_utc','EST')) | The same but without daylight saving changes, it shifts UTC | bigint -> timestamp
 | F.date_format('start_time_edt', "yyyy-MM-dd HH:mm:ss+SS") | Format date. | timestamp -> string
 | F.from_unixtime(F.col('start_of_a')) | From Unix/Epoch UTC time to string | bigint -> string
 | F.col('start_of_a').cast(TimestampType() | Convert Unix/Epoch time to timestamp | bigint -> timestamp
-| F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss') | Converts string to Epoch/Linux | string -> bigintwithColumn('est2', F.from_utc_timestamp('ts_utc','EST')
+| F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss') | Converts string to Epoch/Linux | string -> bigint
 | F.lit() | Constant/literal column
