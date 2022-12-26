@@ -24,6 +24,7 @@
 | df.filter(F.col('revenue').isNull()) | isNull or isNotNull
 | df.withColumn('ts_unix', F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss')) | Convert string in a given timestamp format to Epoch/Linux time string->bigint
 | demo_df.filter(F.col('key').isin(age)).select(F.col('person_id')).distinct().withColumn('byage',F.lit(1)) | Add constant/lit column
+| df.groupby('customer').count().alias('number').display() | group, count and alias
 
 # Functions
 | Function | Description | Tranformation
