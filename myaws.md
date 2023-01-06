@@ -134,3 +134,6 @@ aws ec2 run-instances --image-id $AMI_ID --instance-type t2.micro \
 --user-data file:///home/aws/ex1/user_data.txt \
 --tag-specifications 'ResourceType=instance,Tags=[{Key=team,Value=educative}]' 'ResourceType=volume,Tags=[{Key=team,Value=educative}]'
 ```
+```
+aws ec2 describe-instances --instance-ids $INSTANCE_ID
+```
