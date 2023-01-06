@@ -112,3 +112,25 @@ aws ec2 authorize-security-group-ingress \
 ```
 aws ec2 create-key-pair --key-name 'hello_educative' --query 'KeyMaterial' --output text > key_pair.pem
 ```
+# Create EC2 instance
+Description:
+
+* Image: Amazon Linux AMI
+* Instance type: t2.micro
+* Key pair: hello_educative
+* Subnet: subnet-public
+* Security groups: ssh-access & https-access
+* User data: /usercode/user_data.txt
+* Tags:
+* * Resource type: instance
+* * * Key: team
+* * * Value: educative
+* * Resource type: volume1. 
+* * * Key: team
+* * * Value: educative
+```
+aws ec2 run-instances --image-id $AMI_ID --instance-type t2.micro \
+--key-name hello_educative --subnet-id $SUBNET_PUB --security-group-ids $SSH_ACCESS $HTTPS_ACCESS \
+--user-data file:///home/aws/ex1/user_data.txt \
+--tag-specifications 'ResourceType=instance,Tags=[{Key=team,Value=educative}]' 'ResourceType=volume,Tags=[{Key=team,Value=educative}]'
+```
