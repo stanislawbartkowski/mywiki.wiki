@@ -64,3 +64,7 @@ aws ec2 create-route --route-table-id $RT_ID --destination-cidr-block 0.0.0.0/0 
 ```
 aws ec2 describe-route-tables --route-table-id $RT_ID --query 'RouteTables[*].Routes[*].State'
 ```
+# Associate a route table to the subnet
+```
+aws ec2 associate-route-table  --subnet-id $SUBNET_PUB --route-table-id $RT_ID
+```
