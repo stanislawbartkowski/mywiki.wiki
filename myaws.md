@@ -137,3 +137,7 @@ aws ec2 run-instances --image-id $AMI_ID --instance-type t2.micro \
 ```
 aws ec2 describe-instances --instance-ids $INSTANCE_ID
 ```
+# Terminate EC2 instance
+```
+aws ec2 terminate-instances --instance-ids $INSTANCE_ID
+```
