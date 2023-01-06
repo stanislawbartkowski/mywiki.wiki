@@ -23,7 +23,7 @@ aws ec2 modify-vpc-attribute --enable-dns-hostnames --vpc-id $VPC_ID
 ```
 aws ec2 describe-vpc-attribute --vpc-id $VPC_ID --attribute enableDnsHostnames
 ```
-# Create a public and private subnetworks
+# Create public and private subnetworks
 ```
 aws ec2 create-subnet \
   --vpc-id $VPC_ID \
