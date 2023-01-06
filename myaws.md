@@ -38,3 +38,7 @@ aws ec2 create-subnet \
   --availability-zone eu-central-1a \
   --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=subnet-private},{Key=team,Value=educative}]'
 ```
+# Fetch subnet id by name
+```
+aws ec2 describe-subnets   --filters "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name,Values=subnet-public"  --query "Subnets[*].SubnetId"   --output text
+```
