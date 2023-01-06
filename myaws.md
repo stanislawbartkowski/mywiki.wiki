@@ -23,3 +23,18 @@ aws ec2 modify-vpc-attribute --enable-dns-hostnames --vpc-id $VPC_ID
 ```
 aws ec2 describe-vpc-attribute --vpc-id $VPC_ID --attribute enableDnsHostnames
 ```
+# Create a public and private subnetworks
+```
+aws ec2 create-subnet \
+  --vpc-id $VPC_ID \
+  --cidr-block 10.0.0.0/24 \
+  --availability-zone  eu-central-1a \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=subnet-public},{Key=team,Value=educative}]'
+```
+```
+aws ec2 create-subnet \
+  --vpc-id $VPC_ID \
+  --cidr-block 10.0.1.0/24 \
+  --availability-zone eu-central-1a \
+  --tag-specifications 'ResourceType=subnet,Tags=[{Key=Name,Value=subnet-private},{Key=team,Value=educative}]'
+```
