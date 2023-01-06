@@ -68,3 +68,10 @@ aws ec2 describe-route-tables --route-table-id $RT_ID --query 'RouteTables[*].Ro
 ```
 aws ec2 associate-route-table  --subnet-id $SUBNET_PUB --route-table-id $RT_ID
 ```
+# Enable Public IPv4 addresses to subnet
+```
+aws ec2 modify-subnet-attribute --subnet-id $SUBNET_PUB --map-public-ip-on-launch
+```
+```
+aws ec2 describe-subnets --subnet-id $SUBNET_PUB --query 'Subnets[*].MapPublicIpOnLaunch'
+```
