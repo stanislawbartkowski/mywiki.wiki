@@ -141,3 +141,12 @@ aws ec2 describe-instances --instance-ids $INSTANCE_ID
 ```
 aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 ```
+# Delete resources
+* Delete the key pair: aws ec2 delete-key-pair --key-name hello_educative
+* Delete security groups: aws ec2 delete-security-group --group-id <SECURITY_GROUP_ID>
+* Delete a route: aws ec2 delete-route --route-table-id $RT_ID --destination-cidr-block 0.0.0.0/0
+* Delete subnets: aws ec2 delete-subnet --subnet-id <SUBNET_ID> 
+* Delete route table: aws ec2 delete-route-table --route-table-id $RT_ID 
+* Detach internet gateway: aws ec2 detach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
+* Delete IGW : aws ec2 delete-internet-gateway --internet-gateway-id $IGW_ID
+* Delete VPC: aws ec2 delete-vpc --vpc-id $VPC_ID
