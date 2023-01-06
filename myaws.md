@@ -92,3 +92,19 @@ aws ec2 create-security-group \
   --vpc-id $VPC_ID \
   --tag-specifications 'ResourceType=security-group,Tags=[{Key=team,Value=educative}]'
 ```
+# Add rule to security groups
+ssh-access
+```
+aws ec2 authorize-security-group-ingress \
+    --group-id $SSH_ACCESS \
+    --protocol tcp --port 22 --cidr 0.0.0.0/0 \
+    --tag-specifications 'ResourceType=security-group-rule,Tags=[{Key=team,Value=educative}]'
+```
+https-access
+```
+aws ec2 authorize-security-group-ingress \
+    --group-id $HTTPS_ACCESS \
+    --ip-permissions 'IpProtocol=tcp,FromPort=80,ToPort=80,IpRanges=[{CidrIp=0.0.0.0/0}]' \
+    'IpProtocol=tcp,FromPort=443,ToPort=443,IpRanges=[{CidrIp=0.0.0.0/0}]' \
+     --tag-specifications 'ResourceType=security-group-rule,Tags=[{Key=team,Value=educative}]'
+```
