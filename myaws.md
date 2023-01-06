@@ -137,6 +137,10 @@ aws ec2 run-instances --image-id $AMI_ID --instance-type t2.micro \
 ```
 aws ec2 describe-instances --instance-ids $INSTANCE_ID
 ```
+# Access
+```
+ssh -i /home/aws/ex1/key_pair.pem ec2-user@18.156.128.42
+```
 # Terminate EC2 instance
 ```
 aws ec2 terminate-instances --instance-ids $INSTANCE_ID
@@ -152,3 +156,4 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 | Detach internet gateway | aws ec2 detach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
 | Delete IGW | aws ec2 delete-internet-gateway --internet-gateway-id $IGW_ID
 | Delete VPC | aws ec2 delete-vpc --vpc-id $VPC_ID
+
