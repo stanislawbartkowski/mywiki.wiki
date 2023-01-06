@@ -115,7 +115,7 @@ aws ec2 create-key-pair --key-name 'hello_educative' --query 'KeyMaterial' --out
 # Create EC2 instance
 Description:
 
-* Image: Amazon Linux AMI
+* Image: Amazon Linux AMI (ami-0a261c0e5f51090b1)
 * Instance type: t2.micro
 * Key pair: hello_educative
 * Subnet: subnet-public
