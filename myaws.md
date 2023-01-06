@@ -46,3 +46,10 @@ aws ec2 describe-subnets   --filters "Name=vpc-id,Values=$VPC_ID" "Name=tag:Name
 ```
 aws ec2 create-internet-gateway --query InternetGateway.InternetGatewayId --output text
 ```
+# Attach IGW to VPC
+```
+aws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID
+```
+```
+aws ec2 describe-internet-gateways --internet-gateway-ids $IGW_ID
+```
