@@ -15,3 +15,7 @@ aws ec2 create-vpc \
     --tag-specifications 'ResourceType=vpc,Tags=[{Key=Name,Value=educative-vpc},{Key=team,Value=educative}]' \
     --output text
 ```
+# Enable DNS
+```
+aws ec2 modify-vpc-attribute --enable-dns-hostnames --vpc-id $VPC_ID
+```
