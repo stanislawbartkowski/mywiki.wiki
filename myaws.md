@@ -57,3 +57,10 @@ aws ec2 describe-internet-gateways --internet-gateway-ids $IGW_ID
 ```
 aws ec2 create-route-table --vpc-id $VPC_ID --query RouteTable.RouteTableId --output text
 ```
+# Create a route in the route table
+```
+aws ec2 create-route --route-table-id $RT_ID --destination-cidr-block 0.0.0.0/0 --gateway-id $IGW_ID
+```
+```
+aws ec2 describe-route-tables --route-table-id $RT_ID --query 'RouteTables[*].Routes[*].State'
+```
