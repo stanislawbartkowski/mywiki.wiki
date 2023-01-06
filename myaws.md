@@ -53,3 +53,7 @@ aws ec2 attach-internet-gateway --vpc-id $VPC_ID --internet-gateway-id $IGW_ID
 ```
 aws ec2 describe-internet-gateways --internet-gateway-ids $IGW_ID
 ```
+# Create a route table
+```
+aws ec2 create-route-table --vpc-id $VPC_ID --query RouteTable.RouteTableId --output text
+```
