@@ -19,3 +19,7 @@ aws ec2 create-vpc \
 ```
 aws ec2 modify-vpc-attribute --enable-dns-hostnames --vpc-id $VPC_ID
 ```
+# Verify DNS
+```
+aws ec2 describe-vpc-attribute --vpc-id $VPC_ID --attribute enableDnsHostnames
+```
