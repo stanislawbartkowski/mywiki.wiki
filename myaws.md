@@ -108,3 +108,7 @@ aws ec2 authorize-security-group-ingress \
     'IpProtocol=tcp,FromPort=443,ToPort=443,IpRanges=[{CidrIp=0.0.0.0/0}]' \
      --tag-specifications 'ResourceType=security-group-rule,Tags=[{Key=team,Value=educative}]'
 ```
+# Create AWS Key Pair
+```
+aws ec2 create-key-pair --key-name 'hello_educative' --query 'KeyMaterial' --output text > key_pair.pem
+```
