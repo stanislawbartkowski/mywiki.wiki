@@ -75,3 +75,20 @@ aws ec2 modify-subnet-attribute --subnet-id $SUBNET_PUB --map-public-ip-on-launc
 ```
 aws ec2 describe-subnets --subnet-id $SUBNET_PUB --query 'Subnets[*].MapPublicIpOnLaunch'
 ```
+# Create security groups
+ssh-access security group
+```
+aws ec2 create-security-group \
+  --group-name 'ssh-access' \
+  --description 'Grant SSH Access to EC2 Instances' \
+  --vpc-id $VPC_ID \
+  --tag-specifications 'ResourceType=security-group,Tags=[{Key=team,Value=educative}]'
+```
+https-access security group
+```
+aws ec2 create-security-group \
+  --group-name 'https-access' \
+  --description 'Grant SSH Access to EC2 Instances' \
+  --vpc-id $VPC_ID \
+  --tag-specifications 'ResourceType=security-group,Tags=[{Key=team,Value=educative}]'
+```
