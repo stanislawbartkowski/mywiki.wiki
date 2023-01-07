@@ -8,7 +8,12 @@
 | aws s3 cp localfile s3://bucketname/remotename | Copy from local filesystem to S3 bucket
 | aws s3 cp s3://bucketname/remotename localname | Download file from S3 bucket
 | aws s3 cp s3://bucketname . --recursive | Download all files from the bucket
- 
+| aws s3 cp s3://bucketname s3://bucketname1 --recursive | Copy one bucket to another bucket
+| aws s3 presign s3://bucketname/index.html | Generate URL for the bucket object
+| aws s3 rm s3://bucketname/remotename | Remove object from the bucket
+| aws s3 rm s3://bucketname --recursive | Remove all objects from the bucket
+| aws s3 rb s3://bucketname | Delete empty bucket
+| aws s3 rb s3://bucketname --force | Delete bucket and the content of the bucket
 
 # Display availability zones in the default location
 ```
