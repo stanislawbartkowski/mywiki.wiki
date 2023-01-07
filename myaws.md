@@ -5,6 +5,7 @@
 | aws s3 ls | List all available S3 buckets
 | was s3 mb s3://bucketname | Create a bucket (make bucket)
 |  aws s3 ls s3://bucketname | List the content of the bucket
+| aws s3 cp localfile s3://bucketname/remotename | Copy from local filesystem to S3 bucket
 
 # Display availability zones in the default location
 ```
