@@ -2,6 +2,7 @@
 | Command | Description | Example
 | -- | -- | -- |
 | aws configure | Configure access keys and Default region
+| aws s3 ls | List all available S3 buckets
 
 # Display availability zones in the default location
 ```
