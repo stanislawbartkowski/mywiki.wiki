@@ -4,6 +4,7 @@
 | aws configure | Configure access keys and Default region
 | aws s3 ls | List all available S3 buckets
 | was s3 mb s3://bucketname | Create a bucket (make bucket)
+|  aws s3 ls s3://bucketname | List the content of the bucket
 
 # Display availability zones in the default location
 ```
