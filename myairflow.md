@@ -51,7 +51,8 @@ with dag:
     step3 = PythonOperator(task_id='hello_step3', python_callable=print_step3)
 
     step1 >> external_dag >> step3
-
+```
+```python
 
 from datetime import datetime
 from airflow import DAG
