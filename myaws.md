@@ -15,6 +15,7 @@
 | aws s3 rb s3://bucketname | Delete empty bucket
 | aws s3 rb s3://bucketname --force | Delete bucket and the content of the bucket
 | aws cloudtrail lookup-events | See latest events
+| aws configure list-profiles | Show local configure profiles
 
 # Display availability zones in the default location
 ```
