@@ -16,6 +16,7 @@
 | aws s3 rb s3://bucketname --force | Delete bucket and the content of the bucket
 | aws cloudtrail lookup-events | See latest events
 | aws configure list-profiles | Show local configure profiles
+| aws sts get-caller-identity --profile default | Details about profile 
 
 # Display availability zones in the default location
 ```
