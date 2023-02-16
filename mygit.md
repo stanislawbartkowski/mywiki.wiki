@@ -9,6 +9,13 @@
 |  git log origin/main..HEAD | All not pushed local commits
 |  git reset --hard origin/main | Reset local repo
 
+# Stash
+| Git command | Description | Sample
+| ---- | ---- | ----- |
+| git stash |
+| git stash show
+| git stash pop
+
 # Branches 
 | Git command | Description | Sample
 | ---- | ---- | ----- |
