@@ -8,6 +8,7 @@
 | git push | Pushes commit data into remote repository
 |  git log origin/main..HEAD | All not pushed local commits
 |  git reset --hard origin/main | Reset local repo
+| git reset | Reset local changes
 
 # Stash
 | Git command | Description | Sample
