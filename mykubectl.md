@@ -31,6 +31,18 @@ location = "192.168.49.2:5000"
 insecure = true
 ```
 
+Tag
+
+> podman tag {image name} $(minikube ip):5000/{name}<br>
+
+Push 
+
+> podman push $(minikube ip):5000/{name}<br>
+
+Verify
+
+> curl [http://$(minikube ip):5000/v2/_catalog
+
 
 ### Dashboard
 
