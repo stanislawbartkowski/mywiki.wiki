@@ -21,6 +21,17 @@ Secure registry
 Insecure registry
 > minikube start --insecure-registry   "10.0.0.0/24"
 
+Configure insecure registry
+> vi /etc/containers/registries.conf<br>
+```
+unqualified-search-registries = ["192.168.49.2:5000", "registry.access.redhat.com", "registry.redhat.io", "docker.io"]
+
+[[registry]]
+location = "192.168.49.2:5000"
+insecure = true
+```
+
+
 ### Dashboard
 
 > minikube dashboard --port=39807 --url<br>
@@ -38,7 +49,8 @@ URL for remote access to Minikube dashboard
 >  minikube addons enable registry<br>
 
 Verify
->  nc -zv $(minikube ip) 5000<br>
+>  nc -zv $(minikube ip) 5000<be>
+
 
 # kubectl
 
