@@ -35,7 +35,17 @@ URL for remote access to Minikube dashboard
 
 # kubectl
 
+## Configuration
+
 | Command | Description
 | ----- | ------ |
 | kubectl config set-cluster {name} --server=http://{host name}:8001/ | Configure remote access to Minikube
 | kubectl config set-context {name} --cluster={name} | Set default configuration
+
+## Namespace
+
+| Command | Description
+| ----- | ------ |
+| kubectl get namespaces | List namespaces
+| kubectl get namespaces {name} | Detailed information about namespace
+| kubectl create namespace {name} | Create name space
