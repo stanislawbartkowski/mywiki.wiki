@@ -25,11 +25,11 @@ Insecure registry
 
 > minikube dashboard --port=39807 --url<br>
 
-## For remote access 
+### For remote access 
 
 > kubectl proxy --address='0.0.0.0' --disable-filter=true
 
-URL for remote access to dashboard
+URL for remote access to Minikube dashboard
 
 * http://{host name} :8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 
