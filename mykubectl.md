@@ -33,6 +33,13 @@ URL for remote access to Minikube dashboard
 
 * http://{host name} :8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 
+### Registry
+
+>  minikube addons enable registry<br>
+
+Verify
+>  nc -zv $(minikube ip) 5000<br>
+
 # kubectl
 
 ## Configuration
