@@ -84,7 +84,8 @@ Verify
 | kubectl get namespaces {name} | Detailed information about namespace
 | kubectl create namespace {name} | Create namespace
 
-Pods
+Deplyment, pods
 | Command | Description
 | ----- | ------ |
 | kubectl exec --stdin --tty {pod name}  -- bash | Enter a pod
+| kubectl delete deployment/{deployment name} | Delete deployment
