@@ -43,6 +43,10 @@ Verify
 
 > curl http://$(minikube ip):5000/v2/_catalog<br>
 
+Create deployment 
+
+> kubectl create deployment {name} --image=localhost:5000/{image name}
+
 ### Dashboard
 
 > minikube dashboard --port=39807 --url<br>
@@ -79,3 +83,8 @@ Verify
 | kubectl get namespaces | List namespaces
 | kubectl get namespaces {name} | Detailed information about namespace
 | kubectl create namespace {name} | Create namespace
+
+Pods
+| Command | Description
+| ----- | ------ |
+| kubectl exec --stdin --tty {pod name}  -- bash | Enter a pod
