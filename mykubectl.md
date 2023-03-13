@@ -33,3 +33,9 @@ URL for remote access to Minikube dashboard
 
 * http://{host name} :8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 
+# kubectl
+
+| Command | Description
+| ----- | ------ |
+| kubectl config set-cluster {name} --server=http://{host name}:8001/ | Configure remote access to Minikube
+| kubectl config set-context {name} --cluster={name} | Set default configuration
