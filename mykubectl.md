@@ -48,4 +48,4 @@ URL for remote access to Minikube dashboard
 | ----- | ------ |
 | kubectl get namespaces | List namespaces
 | kubectl get namespaces {name} | Detailed information about namespace
-| kubectl create namespace {name} | Create name space
+| kubectl create namespace {name} | Create namespace
