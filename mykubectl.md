@@ -41,8 +41,7 @@ Push
 
 Verify
 
-> curl [http://$(minikube ip):5000/v2/_catalog
-
+> curl http://$(minikube ip):5000/v2/_catalog<br>
 
 ### Dashboard
 
