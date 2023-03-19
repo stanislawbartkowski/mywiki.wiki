@@ -9,6 +9,7 @@
 |  git log origin/main..HEAD | All not pushed local commits
 |  git reset --hard origin/main | Reset local repo
 | git reset | Reset local changes
+| git config --list |
 
 # Stash
 | Git command | Description | Sample
