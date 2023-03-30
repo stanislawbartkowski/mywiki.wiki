@@ -33,7 +33,7 @@ insecure = true
 
 Tag
 
-> podman tag {image name} $(minikube ip):5000/{name}<br>
+> podman tag {url_image_name} $(minikube ip):5000/{image_name}<br>
 
 Push 
 
@@ -57,7 +57,7 @@ Create deployment
 
 URL for remote access to Minikube dashboard
 
-* http://{host name} :8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
+* http://{host name}:8001/api/v1/namespaces/kubernetes-dashboard/services/http:kubernetes-dashboard:/proxy/
 
 ### Registry
 
@@ -89,3 +89,4 @@ Verify
 | ----- | ------ |
 | kubectl exec --stdin --tty {pod name}  -- bash | Enter a pod
 | kubectl delete deployment/{deployment name} | Delete deployment
+
