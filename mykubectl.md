@@ -66,6 +66,22 @@ URL for remote access to Minikube dashboard
 Verify
 >  nc -zv $(minikube ip) 5000<be>
 
+## Persistent volume
+```YAML
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv0001
+spec:
+  accessModes:
+    - ReadWriteOnce
+  capacity:
+    storage: 5Gi
+  hostPath:
+    path: /data/pv0001/
+```
+> kubectl apply -f pv.yaml
+
 
 # kubectl
 
