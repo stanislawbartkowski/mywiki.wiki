@@ -25,3 +25,6 @@
 | git branch -a | All branches |
 | git checkout /branch/ | Switch to another branch | git checkout 299
 | git branch -D /branch name/ | Delete local branch
+
+# Overwrite local changes
+> git checkout HEAD^ file/to/overwrite
