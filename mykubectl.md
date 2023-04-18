@@ -91,6 +91,7 @@ spec:
 | ----- | ------ |
 | kubectl config set-cluster {name} --server=http://{host name}:8001/ | Configure remote access to Minikube
 | kubectl config set-context {name} --cluster={name} | Set default configuration
+| kubectl config set-context --current --namespace=my-namespace | Change current namespace
 
 ## Namespace
 
