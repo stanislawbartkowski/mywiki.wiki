@@ -37,3 +37,9 @@
 | F.col('start_of_a').cast(TimestampType()) | Convert Unix/Epoch time to timestamp | bigint -> timestamp
 | F.unix_timestamp(F.col('ts'), format='yyyy-MM-dd HH:mm:ss') | Converts string to Epoch/Linux | string -> bigint
 | F.lit() | Constant/literal column
+
+# Partitions
+| Command | Description
+| -- | -- |
+| df.rdd.getNumPartitions() |
+| rdd.glom().collect() | 
