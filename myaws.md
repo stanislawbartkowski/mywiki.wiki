@@ -18,6 +18,7 @@
 | aws cloudtrail lookup-events | See latest events
 | aws configure list-profiles | Show local configure profiles
 | aws sts get-caller-identity --profile default | Details about profile 
+| aws ec2 describe-instance-status | 
 
 # Display availability zones in the default location
 ```
