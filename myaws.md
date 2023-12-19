@@ -20,6 +20,12 @@
 | aws sts get-caller-identity --profile default | Details about profile 
 | aws ec2 describe-instance-status | 
 
+# The size of the objects in the prefix
+
+```
+aws s3 ls s3://bucketname/prefix  --summarize --human-readable --recursive
+```
+
 # Display availability zones in the default location
 ```
 aws ec2 describe-availability-zones --query "AvailabilityZones[*].{"RegionName":RegionName,"ZoneName":ZoneName}" --output table 
