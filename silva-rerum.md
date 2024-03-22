@@ -617,3 +617,19 @@ Test<br>
 # npm username
 
 > ~/.npmrc
+
+# Attach new disk
+> lsblk 
+```
+NAME      MAJ:MIN RM SIZE RO TYPE MOUNTPOINTS
+xvda      202:0    0   8G  0 disk 
+├─xvda1   202:1    0   8G  0 part /
+├─xvda127 259:0    0   1M  0 part 
+└─xvda128 259:1    0  10M  0 part /boot/efi
+xvdb      202:16   0   8G  0 disk 
+```
+> mkfs -t ext4 /dev/xvdb
+
+> mkdir /mnt/disk
+
+> mount /dev/xvdb /mnt/disk
