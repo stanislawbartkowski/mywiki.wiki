@@ -182,7 +182,8 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 # ECR
 | Command | Description
 | --- | ---- |
-aws ecr describe-repositories | List repositories
+| aws ecr describe-repositories | List repositories
+|  aws ecr list-images --repository-name mytestrepository | List images in repositories
 
 Login using podman and password<br/>
 > aws ecr get-login-password | podman login --username AWS --password-stdin 584988680494.dkr.ecr.eu-central-1.amazonaws.com/mytestrepository 
