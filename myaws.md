@@ -179,4 +179,7 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 | Detach internet gateway | aws ec2 detach-internet-gateway --internet-gateway-id $IGW_ID --vpc-id $VPC_ID
 | Delete IGW | aws ec2 delete-internet-gateway --internet-gateway-id $IGW_ID
 | Delete VPC | aws ec2 delete-vpc --vpc-id $VPC_ID
-
+# ECR
+| Command | Description
+| --- | ---- |
+aws ecr describe-repositories | List repositories
