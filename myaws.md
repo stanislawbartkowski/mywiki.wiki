@@ -187,7 +187,7 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 | aws ecr create-repository --repository-name ecs-container-repo | Create repository
 
 Login using podman and password<br/>
-> aws ecr get-login-password | podman login --username AWS --password-stdin 584988680494.dkr.ecr.eu-central-1.amazonaws.com/mytestrepository 
+> aws ecr get-login-password | podman login --username AWS --password-stdin 584988680494.dkr.ecr.eu-central-1.amazonaws.com 
 # VPC
 | Command | Description
 | --- | ---- |
