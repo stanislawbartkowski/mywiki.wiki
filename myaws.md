@@ -183,3 +183,7 @@ aws ec2 terminate-instances --instance-ids $INSTANCE_ID
 | Command | Description
 | --- | ---- |
 aws ecr describe-repositories | List repositories
+# VPC
+| Command | Description
+| --- | ---- |
+|  aws ec2 describe-vpcs | List all VPCs
