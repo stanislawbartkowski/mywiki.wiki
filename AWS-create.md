@@ -21,4 +21,4 @@
 ## Create a security group for EC2
 * Security Groups -> Create security group
 * Inbound rule: SSH, source: Anywhere IPv4
-* Putbound rules: All traffic, destination: Anywhere IPv4
+* Outbound rules: All traffic, destination: Anywhere IPv4
