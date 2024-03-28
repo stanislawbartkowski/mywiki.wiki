@@ -13,3 +13,8 @@
 * IPv4 subnet CIDR block: 10.0.0.0/25
 * The second IPv4 subnet CIDR block: 10.0.0.128/25
 * Two different AZs
+## Update Route Table and Subnet Association
+* Route tables -> Edit routes -> 
+* * Add route -> Destination 0.0.0.0/0
+* * Destination -> Internet Gateway: name 
+* Subnet association -> Explicit subnet association
