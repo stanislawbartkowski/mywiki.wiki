@@ -4,6 +4,8 @@
 * VPC only
 * Name tag
 * IPV4 CIDR: 10.0.0.0/24
+* Enable DNS resolution
+* Enable DNS hostnames
 ## Create Internet Gateway and attach to VPC
 * Console->VPC->Internet gateways
 * Actions -> Attach to VPC
