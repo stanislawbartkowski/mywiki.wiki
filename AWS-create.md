@@ -22,3 +22,10 @@
 * Security Groups -> Create security group
 * Inbound rule: SSH, source: Anywhere IPv4
 * Outbound rules: All traffic, destination: Anywhere IPv4
+
+# EFS
+## Create security group for EFS
+* Security groups -> Create security group
+* Inbound rules -> NFS, Anywhere IPv4
+## Create mount target
+* EFS -> Create file system (keep all defaults)
