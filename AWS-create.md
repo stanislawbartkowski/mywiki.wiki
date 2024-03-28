@@ -7,5 +7,9 @@
 ## Create Internet Gateway and attach to VPC
 * Console->VPC->Internet gateways
 * Actions -> Attach to VPC
-
-
+## Create public subnets
+* Select VPC
+* Add name
+* IPv4 subnet CIDR block: 10.0.0.0/25
+* The second IPv4 subnet CIDR block: 10.0.0.128/25
+* Two different AZs
