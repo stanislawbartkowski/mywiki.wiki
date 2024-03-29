@@ -42,3 +42,5 @@ apt-get -y install ./build/amazon-efs-utils*deb
 mkdir /home/ubuntu/efsmount
 mount -t efs <fs-id> /home/ubuntu/efsmount/
 ```
+## Another option for EC2 to access EFS
+* Configure storage -> File systems -> Add shared file system
