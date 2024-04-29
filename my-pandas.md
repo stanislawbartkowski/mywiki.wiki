@@ -25,3 +25,7 @@ df
 
 num_of_rows = len(df)
 ```
+# Assign column based on condition
+```python
+df.loc[df.A == 1, 'X'] = 99
+```
