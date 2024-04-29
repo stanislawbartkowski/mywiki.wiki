@@ -34,3 +34,7 @@ df.loc[df.A == 1, 'X'] = 99
 data_df[data_df.c.notnull()] 
 data_df[~data_df.c.isnull()]
 ```
+# Sort
+```python
+df.sort_values(by=['col1', 'col2'])
+```
