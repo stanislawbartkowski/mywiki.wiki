@@ -38,3 +38,7 @@ data_df[~data_df.c.isnull()]
 ```python
 df.sort_values(by=['col1', 'col2'])
 ```
+# Concat
+```python
+xplat_toplines = pd.concat([xplat_toplines, xplat_result])
+```
