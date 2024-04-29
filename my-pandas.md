@@ -31,5 +31,6 @@ df.loc[df.A == 1, 'X'] = 99
 ```
 # Filter not null
 ```python
-data_df[data_df.c.notnull()] (or data_df[~data_df.c.isnull()]).
+data_df[data_df.c.notnull()] 
+data_df[~data_df.c.isnull()])
 ```
