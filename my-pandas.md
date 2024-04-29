@@ -11,3 +11,17 @@ df2 = pd.DataFrame({'rkey': ['foo', 'bar', 'baz', 'foo'],
                     'value': [5, 6, 7, 8]})
 df1.merge(df2, left_on='lkey', right_on='rkey')
 ```
+# Number of rows
+```python
+import pandas as pd
+
+data = {
+  "name": ["John", "Jane", "Jade"],
+  "age": [2, 10, 3]
+}
+
+df = pd.DataFrame(data)
+df
+
+num_of_rows = len(df)
+```
