@@ -29,3 +29,7 @@ num_of_rows = len(df)
 ```python
 df.loc[df.A == 1, 'X'] = 99
 ```
+# Filter not null
+```python
+data_df[data_df.c.notnull()] (or data_df[~data_df.c.isnull()]).
+```
