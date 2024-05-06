@@ -42,3 +42,7 @@ df.sort_values(by=['col1', 'col2'])
 ```python
 xplat_toplines = pd.concat([xplat_toplines, xplat_result])
 ```
+# List columns
+```python
+df.columns
+```
