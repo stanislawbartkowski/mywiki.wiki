@@ -40,6 +40,31 @@ VPC->Route tables -> Edit subnet associations
 * (perseus-public-subnet) -> Save associations
 
 
+## Create Security Groups
+
+VPC->Security Groups->Create security group
+
+### Security Group for EC2
+* Security group name: perseusweb-ec2-sg
+* VPC (perseusweb-vpc)
+* Inbound rules: 
+  * Type: SSH
+  * Source: Anywhere-IPv4
+  * (defaults)
+### Security Group for mounted EFS
+* Security group name: perseusweb-efs-sg
+* VPC (perseusweb-vpc)
+* Inbound rules
+  * Type: NFS
+  * Source: Anywhere-IPv4
+  * (defaults)
+
+## Create Mount Target
+EFS->File systems->Create file system
+* Name: perseusweb-efs
+* VPC (perseusweb-vpc)
+
+## Create temporary EC2 to install data
 
 
   
