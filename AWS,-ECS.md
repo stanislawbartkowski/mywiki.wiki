@@ -30,5 +30,16 @@ VPC->Subnets->Create subnet
 * IPv4 subnet CIDR block: 10.0.0.0/28
 * (defaults)
 
+## Update Route Table and Subnet Associations
+
+VPC->Route tables -> Edit routes -> Add route
+* Destination: 0.0.0.0/0
+* Target: Internet Gateway -> (perseusweb-gt)
+
+VPC->Route tables -> Edit subnet associations
+* (perseus-public-subnet) -> Save associations
+
+
+
 
   
