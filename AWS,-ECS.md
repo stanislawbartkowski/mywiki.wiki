@@ -99,3 +99,11 @@ EFS->File systems->Create file system
 * Add environment variables:
   * PORT=1
   * NUM=1
+* Add volume
+  * Name: perseusdat
+  * File system ID: perseusweb-efs
+  * Root directory: /PerseusWM/startwm
+* Add mount point
+  * Container: perseusweb
+  * Source volume: perseusdat
+  * Container path: /opt/perseus.dat/fk
