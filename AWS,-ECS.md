@@ -74,4 +74,6 @@ EFS->File systems->Create file system
 
 ## Launch EC2
 * Wait for a moment until /mnt/efs/fs1 emerged
+* Prepare data
+* Stop instance, used only for initial data loading
   
