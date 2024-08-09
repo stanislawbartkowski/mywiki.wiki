@@ -65,6 +65,13 @@ EFS->File systems->Create file system
 * VPC (perseusweb-vpc)
 
 ## Create temporary EC2 to install data
+* Name: perseus-ec2
+* Security group: perseus-ec2-sg
+* Network settings: Auto-assign public IP
+* Configure storage->Advanced->Show details ->Add shared file system
+  * File system: perseus-efs
+  * Uncheck "Automatically create and attach security groups"
 
-
+## Launch EC2
+* Wait for a moment until /mnt/efs/fs1 emerged
   
