@@ -86,3 +86,6 @@ EFS->File systems->Create file system
   * useCase: Elastic Container Service Task
   * Permissions: AmazonECSTaskExecutionRolePolicy  CloudWatchLogsFullAccess
   * Role name: perseus
+
+## Create ECS cluster
+* Name: perseus-esc
