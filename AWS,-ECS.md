@@ -21,13 +21,17 @@ VPC->Internet gateways -> Create internet gateway
 VPC->Internet gateways->(perseusweb-gt)
 * Attach to VPC (perseus-vpc)
 
-## Create public subnet
+## Create two public subnets
 
 VPC->Subnets->Create subnet
 * Select VPC ID (perseusweb-vpc)
-* Subnet name: perseusweb-public-subnet
+* Subnet name: perseusweb-public-subnet1
 * Availability Zone
-* IPv4 subnet CIDR block: 10.0.0.0/28
+* IPv4 subnet CIDR block: 10.0.0.0/25
+* (defaults)
+* Subnet name: perseusweb-public-subnet2
+* Availability Zone
+* IPv4 subnet CIDR block: 10.0.0.128/25
 * (defaults)
 
 ## Update Route Table and Subnet Associations
