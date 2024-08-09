@@ -89,3 +89,13 @@ EFS->File systems->Create file system
 
 ## Create ECS cluster
 * Name: perseus-esc
+
+## Create task definition
+* Task definition family name: perseusweb
+* AWS Fargate
+* Task role: perseusweb
+* Image URI
+* Port mapping: 80/TCP/80/HTTP
+* Add environment variables:
+  * PORT=1
+  * NUM=1
