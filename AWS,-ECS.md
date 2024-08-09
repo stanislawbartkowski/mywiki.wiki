@@ -65,7 +65,7 @@ VPC->Security Groups->Create security group
   * Source: Anywhere-IPv4
   * (defaults)
 
-## Create Mount Target
+## Create file system
 EFS->File systems->Create file system
 * Name: perseusweb-efs
 * VPC (perseusweb-vpc)
