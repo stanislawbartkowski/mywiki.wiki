@@ -76,4 +76,13 @@ EFS->File systems->Create file system
 * Wait for a moment until /mnt/efs/fs1 emerged
 * Prepare data
 * Stop instance, used only for initial data loading
-  
+
+## Create ECR repository
+* Push image
+
+## Create IAM/ECS Role
+* AWS Service
+  * Elastic Container Service
+  * useCase: Elastic Container Service Task
+  * Permissions: AmazonECSTaskExecutionRolePolicy  CloudWatchLogsFullAccess
+  * Role name: perseus
