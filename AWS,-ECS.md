@@ -69,6 +69,9 @@ VPC->Security Groups->Create security group
 EFS->File systems->Create file system
 * Name: perseusweb-efs
 * VPC (perseusweb-vpc)
+## Add security group to mounted targets
+EFS->File systems->perseusweb-efs->Network->Manage
+* Change security groups to perseusweb-efs-sg
 
 ## Create temporary EC2 to install data
 * Name: perseus-ec2
