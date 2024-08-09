@@ -30,7 +30,7 @@ VPC->Subnets->Create subnet
 * IPv4 subnet CIDR block: 10.0.0.0/25
 * (defaults)
 * Subnet name: perseusweb-public-subnet2
-* Availability Zone
+* Availability Zone (different)
 * IPv4 subnet CIDR block: 10.0.0.128/25
 * (defaults)
 
