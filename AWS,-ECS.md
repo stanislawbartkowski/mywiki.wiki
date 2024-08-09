@@ -88,7 +88,7 @@ EFS->File systems->Create file system
   * Role name: perseus
 
 ## Create ECS cluster
-* Name: perseus-esc
+* Name: perseus-ecs
 
 ## Create task definition
 * Task definition family name: perseusweb
