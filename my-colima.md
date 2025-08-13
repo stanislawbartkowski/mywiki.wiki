@@ -74,7 +74,8 @@ find /opt/perseus.dat/ -type d -exec chmod 777 {} \;
 find /opt/perseus.dat/ -type f -exec chmod 666 {} \;
 ```
 # Prepare image repository (github) secret
-## Github credentials
+Github credentials
+
 > echo -n "/user/:/password/" | base64
 
 auth.yaml
@@ -84,7 +85,7 @@ auth.yaml
     {
         "ghcr.io":
             {
-                "auth":"/base64 auth credentials"
+                "auth":"/base64 github credentials"
             }
     }
 }
@@ -105,5 +106,5 @@ data:
 ```
 > kubectl apply -f secret.yaml
 
-Verify
+Verify:
 > kubectl get secret
