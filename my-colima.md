@@ -38,3 +38,18 @@ spec:
 > kubectl apply -f pv.yaml
 
 > kubectl get pv
+# Create Persistent Volume Claim
+pvc.yaml
+```YAML
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: perseus-dat
+spec:
+  accessModes:
+    - ReadWriteOnce
+  resources:
+    requests:
+      storage: 15Gi
+```
+> kubectl apply -f pvc.yaml
