@@ -53,3 +53,24 @@ spec:
       storage: 15Gi
 ```
 > kubectl apply -f pvc.yaml
+# Download test data
+## Run temporary ubuntu box
+```bash
+kubectl run ipod --rm -i --tty --image ubuntu \
+--override-type=json \
+--overrides=' 
+[
+{"op": "add", "path":"/spec/containers/0/volumeMounts", "value": [{"mountPath": "/opt/perseus.dat/fk", "name": "perseus-dat"}]},
+{"op": "add", "path": "/spec/volumes", "value": [{"hostPath": {"path": "/opt/perseus.dat/fk"}, "name": "perseus-dat"}]}
+]
+' \
+-- bash
+
+apt-get update
+apt-get install git
+
+
+git clone https://github.com/perseus-com/PerseusWM.git /opt/perseus.dat/fk
+find /opt/perseus.dat/ -type d -exec chmod 777 {} \;
+find /opt/perseus.dat/ -type f -exec chmod 666 {} \;
+```
