@@ -53,8 +53,7 @@ spec:
       storage: 15Gi
 ```
 > kubectl apply -f pvc.yaml
-# Download test data
-## Run temporary ubuntu box
+# Download test data using ad-hoc ubuntu box
 ```bash
 kubectl run ipod --rm -i --tty --image ubuntu \
 --override-type=json \
