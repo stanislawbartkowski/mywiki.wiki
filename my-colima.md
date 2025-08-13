@@ -60,7 +60,7 @@ kubectl run ipod --rm -i --tty --image ubuntu \
 --overrides=' 
 [
 {"op": "add", "path":"/spec/containers/0/volumeMounts", "value": [{"mountPath": "/opt/perseus.dat/fk", "name": "perseus-dat"}]},
-{"op": "add", "path": "/spec/volumes", "value": [{"hostPath": {"path": "/opt/perseus.dat/fk"}, "name": "perseus-dat"}]}
+{"op": "add", "path": "/spec/volumes", "value": [{"hostPath": {"path": "/opt/perseus.dat/fk/startwm"}, "name": "perseus-dat"}]}
 ]
 ' \
 -- bash
