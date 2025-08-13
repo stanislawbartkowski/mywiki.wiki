@@ -12,4 +12,7 @@ Start creates automatically a config kubectl file in the .kube directory. Howeve
 
 | Kubectl command | Description | Sample
 | ---- | ---- | ----- |
-| kubectl config set-context | Configures the parameter of the context, for instance, a default name space |  kubectl config set-context  --namespace perseusweb colima 
+| kubectl config set-context | Configures the parameter of the context, for instance, a default namespace |  kubectl config set-context  --namespace perseusweb colima 
+| kubectl config get-contexts | List all contexts
+| kubectl config use-context /name/ | Set the current context if there is more than one.
+| 
