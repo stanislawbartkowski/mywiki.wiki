@@ -8,7 +8,7 @@ https://github.com/abiosoft/colima
 
 Start creates automatically a config kubectl file in the .kube directory. However, it also analyses all files in the .kube directory in search of relevant configurations. It does not create a config if an existing definition is found.
 
-## Kubectl commands
+## Kubectl context commands
 
 | Kubectl command | Description | Sample
 | ---- | ---- | ----- |
@@ -73,3 +73,37 @@ git clone https://github.com/perseus-com/PerseusWM.git /opt/perseus.dat/fk
 find /opt/perseus.dat/ -type d -exec chmod 777 {} \;
 find /opt/perseus.dat/ -type f -exec chmod 666 {} \;
 ```
+# Prepare image repository (github) secret
+## Github credentials
+> echo -n "/user/:/password/" | base64
+
+auth.yaml
+```YAML
+{
+    "auths":
+    {
+        "ghcr.io":
+            {
+                "auth":"/base64 auth credentials"
+            }
+    }
+}
+```
+
+secret.yaml
+```YAML
+kind: Secret
+type: kubernetes.io/dockerconfigjson
+apiVersion: v1
+metadata:
+  name: perseus-access-token
+  labels:
+    app: perseus-access-token
+data:
+  .dockerconfigjson: /base64 auth credentials/
+~                                    
+```
+> kubectl apply -f secret.yaml
+
+Verify
+> kubectl get secret
