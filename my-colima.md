@@ -139,8 +139,8 @@ spec:
           mountPath: /opt/perseus.dat/fk
       volumes:
         - name: perseus-dat
-          persistentVolumeClaim:
-            claimName: perseus-dat
+          hostPath:
+            path: /opt/perseus.dat/fk/startwm
       imagePullSecrets:
       - name: perseus-access-token
 ---
