@@ -17,6 +17,8 @@ Start creates automatically a config kubectl file in the .kube directory. Howeve
 | kubectl config use-context /name/ | Set the current context if there is more than one.
 
 ## Create Persistent Volume
+pv.yaml
+
 ```YAML
 apiVersion: v1
 kind: PersistentVolume
