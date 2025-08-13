@@ -15,4 +15,23 @@ Start creates automatically a config kubectl file in the .kube directory. Howeve
 | kubectl config set-context | Configures the parameter of the context, for instance, a default namespace |  kubectl config set-context  --namespace perseusweb colima 
 | kubectl config get-contexts | List all contexts
 | kubectl config use-context /name/ | Set the current context if there is more than one.
-| 
+
+## Create Persistent Volume
+```YAML
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: perseus-dat
+spec:
+  accessModes:
+    - ReadWriteOnce
+  capacity:
+    storage: 15Gi
+  hostPath:
+    path: /opt/perseus.dat/fk
+  claimRef:
+    namespace: perseusweb
+    name: perseus-dat
+```
+> kubectl apply -f pv.yaml
+> kubectl get pv
