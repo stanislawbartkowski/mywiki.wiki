@@ -164,3 +164,4 @@ spec:
 
 > kubectl get pods
 
+> kubectl logs -f /perseus_container_id/ 
