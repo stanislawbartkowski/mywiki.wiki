@@ -108,3 +108,59 @@ data:
 
 Verify:
 > kubectl get secret
+# Deployment
+de.yaml
+
+```YAML
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: perseusweb
+  labels:
+    app: perseusweb
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: perseusweb
+  template:
+    metadata:
+      labels:
+        app: perseusweb
+    spec:
+      containers:
+      - name: perseusweb
+        image: ghcr.io/perseus-com/perseusweb.aarch64
+        ports:
+        - containerPort: 80
+        - containerPort: 443
+        volumeMounts:
+        - name: perseus-dat
+          mountPath: /opt/perseus.dat/fk
+      volumes:
+        - name: perseus-dat
+          persistentVolumeClaim:
+            claimName: perseus-dat
+      imagePullSecrets:
+      - name: perseus-access-token
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: perseusweb
+spec:
+  type: LoadBalancer
+  selector:
+    app: perseusweb
+  ports:
+  - port: 8080
+    targetPort: 80
+    protocol: TCP
+```
+
+> kubectl apply -f de.yaml
+
+> kubectl get deployment
+
+> kubectl get pods
+
