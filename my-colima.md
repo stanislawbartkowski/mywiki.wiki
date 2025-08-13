@@ -34,4 +34,5 @@ spec:
     name: perseus-dat
 ```
 > kubectl apply -f pv.yaml
+
 > kubectl get pv
