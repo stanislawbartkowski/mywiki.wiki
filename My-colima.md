@@ -1,0 +1,1 @@
+# Contains some useful information about kubectl and colima.
