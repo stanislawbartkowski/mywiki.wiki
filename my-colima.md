@@ -4,7 +4,7 @@
 
 https://github.com/abiosoft/colima
  
-> colima start --kubernetes
+> colima start --network-address --kubernetes
 
 Start creates automatically a config kubectl file in the .kube directory. However, it also analyses all files in the .kube directory in search of relevant configurations. It does not create a config if an existing definition is found.
 
