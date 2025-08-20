@@ -176,3 +176,16 @@ spec:
 > kubectl get pods
 
 > kubectl logs -f /perseus_container_id/ 
+
+# Launch the application
+Get  colima IP address
+
+> colima status
+
+Add to /etc/hosts
+
+> sudo vi /etc/hosts
+
+Launch
+
+http:/hostname:8080/
