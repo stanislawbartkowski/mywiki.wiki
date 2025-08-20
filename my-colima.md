@@ -100,6 +100,8 @@ auth.yaml
 }
 ```
 
+> cat auth.yaml | base64
+
 secret.yaml
 ```YAML
 kind: Secret
