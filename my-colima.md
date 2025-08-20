@@ -20,6 +20,8 @@ Start creates automatically a config kubectl file in the .kube directory. Howeve
 
 > kubectl create namespace perseusweb
 
+> kubectl config set-context --namespace perseusweb colima
+
 ## Create Persistent Volume
 pv.yaml
 
