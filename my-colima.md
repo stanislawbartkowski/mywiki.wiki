@@ -154,6 +154,10 @@ spec:
             path: /opt/perseus.dat/fk/startwm
       imagePullSecrets:
       - name: perseus-access-token
+      env:
+      - name: PROD
+        value: 1
+
 ---
 apiVersion: v1
 kind: Service
