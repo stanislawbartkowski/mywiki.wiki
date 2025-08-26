@@ -148,15 +148,15 @@ spec:
         volumeMounts:
         - name: perseus-dat
           mountPath: /opt/perseus.dat/fk
+        env:
+        - name: PROD
+          value: "1"
       volumes:
         - name: perseus-dat
           hostPath:
             path: /opt/perseus.dat/fk/startwm
       imagePullSecrets:
       - name: perseus-access-token
-      env:
-      - name: PROD
-        value: 1
 
 ---
 apiVersion: v1
