@@ -174,6 +174,13 @@ spec:
     protocol: TCP
 ```
 
+PerseusRestService volume
+```
+        - name: perseus-dat
+          mountPath: /opt/perseus/rest/conf
+          subPath: startwm/resources/PerseusRestService/conf
+```
+
 > kubectl apply -f de.yaml
 
 > kubectl get deployment
