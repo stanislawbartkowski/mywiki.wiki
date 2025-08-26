@@ -171,6 +171,7 @@ spec:
   ports:
   - port: 8080
     targetPort: 80
+    protocol: TCP
 ```
 
 > kubectl apply -f de.yaml
