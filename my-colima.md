@@ -192,4 +192,4 @@ Add to /etc/hosts
 
 Launch
 
-http://hostname:8080/
+http://{hostname}:8080/
