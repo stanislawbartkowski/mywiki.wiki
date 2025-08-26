@@ -148,13 +148,14 @@ spec:
         volumeMounts:
         - name: perseus-dat
           mountPath: /opt/perseus.dat/fk
+          subPath: startwm
         env:
         - name: PROD
           value: "1"
       volumes:
         - name: perseus-dat
-          hostPath:
-            path: /opt/perseus.dat/fk/startwm
+          persistentVolumeClaim:
+            claimName: perseus-dat
       imagePullSecrets:
       - name: perseus-access-token
 
@@ -170,7 +171,6 @@ spec:
   ports:
   - port: 8080
     targetPort: 80
-    protocol: TCP
 ```
 
 > kubectl apply -f de.yaml
