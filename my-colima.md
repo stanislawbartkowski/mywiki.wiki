@@ -30,16 +30,15 @@ apiVersion: v1
 kind: PersistentVolume
 metadata:
   name: perseus-dat
+  namespace: perseusweb
 spec:
   accessModes:
     - ReadWriteOnce
   capacity:
     storage: 15Gi
+  storageClassName: local-path
   hostPath:
-    path: /opt/perseus.dat/fk
-  claimRef:
-    namespace: perseusweb
-    name: perseus-dat
+    path: /opt/perseus.dat/storage
 ```
 > kubectl apply -f pv.yaml
 
@@ -51,6 +50,7 @@ apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
   name: perseus-dat
+  namespace: perseusweb
 spec:
   accessModes:
     - ReadWriteOnce
@@ -66,8 +66,8 @@ kubectl run ipod --rm -i --tty --image ubuntu \
 --override-type=json \
 --overrides=' 
 [
-{"op": "add", "path":"/spec/containers/0/volumeMounts", "value": [{"mountPath": "/opt/perseus.dat/fk", "name": "perseus-dat"}]},
-{"op": "add", "path": "/spec/volumes", "value": [{"hostPath": {"path": "/opt/perseus.dat/fk/"}, "name": "perseus-dat"}]}
+{"op": "add", "path":"/spec/volumes", "value": [{"name": "perseus-dat", "persistentVolumeClaim": { "claimName": "perseus-dat"}}]},
+{"op": "add", "path":"/spec/containers/0/volumeMounts", "value": [{"mountPath": "/opt/perseus.dat/fk", "name": "perseus-dat"}]}
 ]
 ' \
 -- bash
@@ -109,6 +109,7 @@ type: kubernetes.io/dockerconfigjson
 apiVersion: v1
 metadata:
   name: perseus-access-token
+  namespace: perseusweb
   labels:
     app: perseus-access-token
 data:
@@ -127,6 +128,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: perseusweb
+  namespace: perseusweb
   labels:
     app: perseusweb
 spec:
