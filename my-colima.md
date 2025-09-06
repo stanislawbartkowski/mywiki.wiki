@@ -163,9 +163,11 @@ spec:
         - name: perseus-dat
           persistentVolumeClaim:
             claimName: perseus-dat
+        - name: perseus-dat
+          mountPath: /opt/perseus/rest/conf
+          subPath: startwm/resources/PerseusRestService/conf
       imagePullSecrets:
       - name: perseus-access-token
-
 ---
 apiVersion: v1
 kind: Service
