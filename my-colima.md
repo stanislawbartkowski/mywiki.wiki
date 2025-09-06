@@ -156,6 +156,9 @@ spec:
         - name: perseus-dat
           mountPath: /opt/perseus.dat/fk
           subPath: startwm
+        - name: perseus-dat
+          mountPath: /opt/perseus/rest/conf
+          subPath: startwm/resources/PerseusRestService/conf
         env:
         - name: PROD
           value: "1"
@@ -163,9 +166,6 @@ spec:
         - name: perseus-dat
           persistentVolumeClaim:
             claimName: perseus-dat
-        - name: perseus-dat
-          mountPath: /opt/perseus/rest/conf
-          subPath: startwm/resources/PerseusRestService/conf
       imagePullSecrets:
       - name: perseus-access-token
 ---
@@ -182,14 +182,6 @@ spec:
     targetPort: 80
     protocol: TCP
 ```
-
-PerseusRestService volume
-```
-        - name: perseus-dat
-          mountPath: /opt/perseus/rest/conf
-          subPath: startwm/resources/PerseusRestService/conf
-```
-
 > kubectl apply -f de.yaml
 
 > kubectl get deployment
