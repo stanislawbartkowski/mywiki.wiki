@@ -113,8 +113,7 @@ metadata:
   labels:
     app: perseus-access-token
 data:
-  .dockerconfigjson: /base64 auth credentials/
-~                                    
+  .dockerconfigjson: /base64 auth credentials/                            
 ```
 > kubectl apply -f secret.yaml
 
