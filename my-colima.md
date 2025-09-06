@@ -79,6 +79,12 @@ apt-get install git
 
 
 git clone https://github.com/perseus-com/PerseusWM.git /opt/perseus.dat/fk
+
+cd /opt/perseus.dat/fk/startwm/
+mkdir resources
+cd resources
+git clone https://github.com/perseus-com/PerseusRestService.git
+
 find /opt/perseus.dat/ -type d -exec chmod 777 {} \;
 find /opt/perseus.dat/ -type f -exec chmod 666 {} \;
 ```
