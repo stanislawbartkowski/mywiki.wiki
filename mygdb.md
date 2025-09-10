@@ -15,5 +15,5 @@
 | finish| Execute until current function completed |
 | info b | List breakpoints 
 | set follow-fork-mode child |
-
+| info threads | | |
 > echo 0 >/proc/sys/kernel/yama/ptrace_scope
