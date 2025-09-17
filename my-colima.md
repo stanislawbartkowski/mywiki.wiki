@@ -38,7 +38,7 @@ spec:
     storage: 15Gi
   storageClassName: local-path
   hostPath:
-    path: /opt/perseus.dat/storage
+    path: /data/storage
 ```
 > kubectl apply -f pv.yaml
 
