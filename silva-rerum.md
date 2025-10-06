@@ -1,3 +1,7 @@
+# Python3 venv
+> apt install python3-pip
+> apt install python3-venv
+
 # Remove the welcome page from httpd
 
 https://www.thegeekdiary.com/how-to-disable-the-default-apache-welcome-page-in-centos-rhel-7/
